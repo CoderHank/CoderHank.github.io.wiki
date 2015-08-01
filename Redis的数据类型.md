@@ -1,5 +1,7 @@
 ##字符串类型(string)
 字符串类型是Redis中最基本的数据类型，它能存储任何形式的字符串，包括二进制数据，可以用其存储用户的邮箱、JSON对象甚至是一张图片，一个字符串键允许存储的数据的最大容量是512MB（3.0版本后可能会放宽限制）
+
+**命令**
 ```
 设置greeting键的值为hello
 redis> SET greeting hello
@@ -49,6 +51,11 @@ redis> MGET key1 key3
 1) "v1"
 2) "v3"
 
+redis> EXISTS key1
+(integer) 1
+redis> EXISTS key4
+(integer) 0
+
 ```
 Redis对于键的命名并没有强制的要求，比较好的实践是用“对象类型:对象ID:对象属性来命名一个键，如使用键user:1:friends来存储ID为1的用户的好友列表
 
@@ -57,8 +64,8 @@ Redis对于键的命名并没有强制的要求，比较好的实践是用“对
 如果将文章的信息存在Redis数据库中，那么怎样为每篇文件生成一个唯一ID呢？
 ```
 不能像关系数据库那样，将该字段设为AUTO_INCREMENT来达到目的，Redis采用另一种模式来实现：
-对于每一类对象使用名为对象类型（复数形式）:count的键(如users:count)来存储当前类型对象的数量，
-每增加一个新对象时调用INCR命令递增该键值
+对于每一类对象使用名为对象类型（复数形式）:count的键(如users:count)来存储当前类型对象
+的数量，每增加一个新对象时调用INCR命令递增该键值
 
 ```
 
@@ -68,4 +75,52 @@ Redis对于键的命名并没有强制的要求，比较好的实践是用“对
 散列类型适合存储的对象：使用对象类别和ID构成键名，使用字段表示对象的属性，而字段值则存储属性值。比如要存储ID为2的汽车对象，可以分别使用color、name和price 3个字段来存储该汽车的颜色、名称和价格，存储结构如图所示：
 ![hash存储结构示例图](https://github.com/CoderHank/CoderHank.github.io/blob/master/images/hash_example_1.png)
 
+**命令**
+```
+HSET key field value
+HGET key field
+HMSET key field value [field1 value1 ...]
+HMGET key field [field1 field2 ...]
+HGETALL key
+HEXISTS key field
+HINCREBY key field increment
+HDEL key field [field1 field2 ...]
 
+只获取key键的所有字段
+HKEYS key
+只获取key键的所有字段值
+HVALS key
+获取key键的字段数量
+HLEN key
+
+HSETNX命令和HSET命令类似，不同点在于如果字段已存在，HSETNX不做任何操作
+HSETNX key field value
+
+redis> HSET car price 500
+(integer) 1
+
+HSET命令不区分插入和更新操作，field不存在则构建，存在则更新其值
+redis> HSET car name BMW
+(integer) 1
+
+redis> HGET car name
+"BMW"
+
+redis>HMGET car price name
+1) "500"
+2) "BMW"
+
+redis> HGETALL car
+1) "price"
+2) "500"
+3) "name"
+4) "BMW"
+
+redis> HEXISTS car model
+(integer) 0
+redis> HSET car model c200
+(integer) 1
+redis> HEXISTS car model
+(integer) 1
+
+```
