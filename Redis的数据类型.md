@@ -1,0 +1,71 @@
+##字符串类型(string)
+字符串类型是Redis中最基本的数据类型，它能存储任何形式的字符串，包括二进制数据，可以用其存储用户的邮箱、JSON对象甚至是一张图片，一个字符串键允许存储的数据的最大容量是512MB（3.0版本后可能会放宽限制）
+```
+设置greeting键的值为hello
+redis> SET greeting hello
+OK
+
+获取greeting的值
+redis> GET greeting
+"hello"
+
+递增数字
+redis> INCR num
+integer(1)
+
+redis> INCR num
+integer(2)
+
+递减数字
+redis> DECR num
+integer(1)
+
+带步长的递增
+redis> INCR num 2
+integer(3)
+
+带步长的递减
+redis> DECR num 2
+integer(1)
+
+向尾部追加值
+redis> SET greeting hello
+OK
+redis> APPEND greeting " hank"
+integer(10)
+redis> GET greeting
+"hello hank"
+
+获取字符串长度
+redis> STRLEN greeting
+(integer) 10
+
+同时获得/设置多个键值
+redis> MSET key1 v1 key2 v2 key3 v3
+OK
+redis> GET key2
+"v2"
+redis> MGET key1 key3
+1) "v1"
+2) "v3"
+
+```
+Redis对于键的命名并没有强制的要求，比较好的实践是用“对象类型:对象ID:对象属性来命名一个键，如使用键user:1:friends来存储ID为1的用户的好友列表
+
+**生成自增ID**
+
+如果将文章的信息存在Redis数据库中，那么怎样为每篇文件生成一个唯一ID呢？
+```
+不能像关系数据库那样，将该字段设为AUTO_INCREMENT来达到目的，Redis采用另一种模式来实现：
+对于每一类对象使用名为对象类型（复数形式）:count的键(如users:count)来存储当前类型对象的数量，
+每增加一个新对象时调用INCR命令递增该键值
+
+```
+
+##散列类型(hash)
+散列类型的键值是一种字典结构，其存储了字段(field)和字段值的映射，但字段值只能为字符串，一个散列类型键可以包含至多2^32 - 1个字段
+
+散列类型适合存储的对象：使用对象类别和ID构成键名，使用字段表示对象的属性，而字段值则存储属性值。比如要存储ID为2的汽车对象，可以分别使用color、name和price 3个字段来存储该汽车的颜色、名称和价格，存储结构如图所示：
+![hash存储结构示例图](https://github.com/CoderHank/CoderHank.github.io/blob/master/images/hash_example_1.png)
+
+
