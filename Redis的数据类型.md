@@ -417,6 +417,57 @@ redis> ZINCRBY scoreboard 4 Tom
 redis> ZINCRBY scoreboard -4 Tom
 "89"
 
+6、获得集合中元素的数量
+ZCARD key
+redis> ZCARD scoreboard
+(integer) 3
+
+7、获得指定分数范围内的元素个数
+ZCOUNT key min max
+redis> ZCOUNT scoreboard 90 100
+(integer) 1
+redis> ZCOUNT scoreboard (88 +inf
+(integer) 2
+
+8、删除一个或多个元素
+ZREM key member [member1 ...]
+redis> ZREM scoreboard Peter
+(integer) 1
+redis> ZCARD scoreboard
+(integer) 2
+
+9、按照排名范围删除元素
+ZREMRANGEBYRANK key start stop
+命令按照元素分数从小到大的顺序删除指定排名范围内的所有元素，并返回删除的元素个数
+redis> ZADD testRem 1 a 2 b 3 c 4 d 5 e 6 f
+(integer) 6
+redis> ZREMRANGEBYRANK 0 2
+(integer) 3
+redis> ZRANGE testRem 0 -1
+1) "d"
+2) "e"
+3) "f"
+
+10、按照分数分为删除元素
+ZREMRANGEBYSCORE key min max
+redis> ZREMRANGEBYSCORE testRem (4 5
+(integer) 1
+redis> ZRANGE testRem 0 -1
+1) "d"
+2) "f"
+
+11、获得元素的排名
+ZRANK key member
+ZREVRANK key member
+ZRANK命令会按照元素分数从小到大顺序获得指定的元素排名（从0开始）
+redis> ZRANGE scoreboard 0 -1
+1) "Tom"
+2) "David"
+redis> ZRANK scoreboard Tom
+(integer) 0
+ZREVRANK命令则相反（分数最大的元素排名为0）
+redis> ZREVRANK scoreboard Tom
+(integer) 1
 
 
 ```
