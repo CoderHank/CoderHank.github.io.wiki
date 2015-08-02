@@ -3,34 +3,34 @@
 
 **命令**
 ```
-设置greeting键的值为hello
+1、设置greeting键的值为hello
 redis> SET greeting hello
 OK
 
-获取greeting的值
+2、获取greeting的值
 redis> GET greeting
 "hello"
 
-递增数字
+3、递增数字
 redis> INCR num
 integer(1)
 
 redis> INCR num
 integer(2)
 
-递减数字
+4、递减数字
 redis> DECR num
 integer(1)
 
-带步长的递增
+5、带步长的递增
 redis> INCR num 2
 integer(3)
 
-带步长的递减
+6、带步长的递减
 redis> DECR num 2
 integer(1)
 
-向尾部追加值
+7、向尾部追加值
 redis> SET greeting hello
 OK
 redis> APPEND greeting " hank"
@@ -38,11 +38,11 @@ integer(10)
 redis> GET greeting
 "hello hank"
 
-获取字符串长度
+8、获取字符串长度
 redis> STRLEN greeting
 (integer) 10
 
-同时获得/设置多个键值
+9、同时获得/设置多个键值
 redis> MSET key1 v1 key2 v2 key3 v3
 OK
 redis> GET key2
@@ -130,7 +130,7 @@ redis> HEXISTS car model
 
 **命令**
 ```
-向列表两端增加元素
+1、向列表两端增加元素
 LPUSH key value [value1 value2 ...]
 RPUSH key value [value1 value2 ...]
 
@@ -141,7 +141,7 @@ redis> LPUSH numbers 2 3
 redis> RPUSH numbers 4 5
 (integer) 5
 
-向列表两端弹出元素
+2、向列表两端弹出元素
 LPOP key
 RPOP key
 
@@ -150,13 +150,13 @@ redis> LPOP numbers
 redis> RPOP numbers
 "5"
 
-获取列表中元素个数
+3、获取列表中元素个数
 LLEN key
 
 redis> LLEN numbers
 (integer) 3
 
-获取列表片段
+4、获取列表片段
 LRANGE key start stop
 
 redis> LRANGE numbers 0 2
@@ -164,7 +164,7 @@ redis> LRANGE numbers 0 2
 2) "1"
 3) "4"
 
-LRANGE支持负索引，-2表示最右边第二个元素，-1表示最右边第一个元素
+5、LRANGE支持负索引，-2表示最右边第二个元素，-1表示最右边第一个元素
 redis> LRANGE numbers -2 -1
 1) "1"
 2) "4"
@@ -174,7 +174,7 @@ redis> LRANGE numbers 0 -1
 2) "1"
 3) "4"
 
-删除列表中指定的值
+6、删除列表中指定的值
 LREM key count value
 LREM命令会删除列表前count个值为value的元素，返回值是实际删除的元素个数，
 根据count值不同，执行方式如下：
@@ -188,7 +188,7 @@ redis> LRANGE numbers 0 -1
 1) "2"
 2) "4"
 
-获得/设置指定索引的元素值
+7、获得/设置指定索引的元素值
 LINDEX key index
 LSET key index value
 
@@ -201,7 +201,7 @@ OK
 reids> LINDEX numbers 1
 "7"
 
-只保留列表指定片段
+8、只保留列表指定片段
 LTRIM key start end
 该命令可以删除指定索引范围之外的所有元素
 
@@ -210,7 +210,7 @@ OK
 reids> LRANGE numbers 0 -1
 1) "2"
 
-向列表中插入元素
+9、向列表中插入元素
 LINSERT key BEFORE|AFTER pivot value
 该命令会在列表中从左到右查找值为pivot的元素，然后根据第二个参数来决定将value插入该元素的前面还是后面
 
@@ -228,7 +228,7 @@ redis> LRANGE numbers 0 -1
 2) "2"
 3) "3"
 
-将元素从一个列表转到另外一个列表
+10、将元素从一个列表转到另外一个列表
 RPOPLPUSH source destination
 该命令会先从source列表的右边弹出一个元素，然后将其加入到destination列表的左边并返回这个元素的值，
 整个过程是原子的，当source和destination相同时，RPOPLPUSH命令会不断地将队尾的元素移到队首
@@ -248,7 +248,7 @@ redis> LRANGE numbers 0 -1
 
 **命令**
 ```
-增加/删除元素
+1、增加/删除元素
 SADD key member [member1 member2 ...]
 SREM key member [member1 member2 ...]
 
@@ -260,14 +260,14 @@ redis> SADD letters a b c
 redis> SREM letters c d
 (integer) 1
 
-获得集合中的所有元素
+2、获得集合中的所有元素
 SMEMBERS key
 
 redis> SMEMBERS letters
 1) "b"
 2) "a"
 
-判断元素是否在集合中
+3、判断元素是否在集合中
 SISMEMBER key member
 
 值存在返回1，不存在或键不存在返回0
@@ -276,7 +276,7 @@ redis> SISMEMBER letters a
 redis> SISMEMBER letters d
 (integer) 0
 
-集合间运算
+4、集合间运算
 差集
 SDIFF key [key1 key2 ...]
 交集
@@ -301,7 +301,7 @@ redis> SUNION setA setB
 3) "3"
 4) "4"
 
-获得集合中元素个数
+5、获得集合中元素个数
 SCARD key
 
 redis> SMEMBERS letters
@@ -310,18 +310,18 @@ redis> SMEMBERS letters
 redis> SCARD letters
 (integer) 2
 
-进行集合运算并将结果存储
+6、进行集合运算并将结果存储
 SDIFFSTORE destination key [key1 key2 ...]
 SINTERSTORE destination key [key1 key2 ...]
 SUNIONSTORE destination key [key1 key2 ...]
 这些命名和SDIFF,SINTER和SUNION功能相同，只是它们会将结果保存到destination键中
 
-随机获得集合中的元素
+7、随机获得集合中的元素
 SRANDMEMBER key [count]
 不指定count时，随机获取一个元素，当指定count时，如果count为正数，返回count个不重复元素
 如果count为负数，返回|count|个可能存在重复的元素
 
-从集合中弹出一个元素
+8、从集合中弹出一个元素
 SPOP key
 该命令会从集合中随机选择一个元素弹出
 
@@ -346,7 +346,7 @@ redis> SPOP letters
 
 **命令**
 ```
-增加元素
+1、增加元素
 ZADD key score member [score1 member1 ...]
 该命令向有序集合加入一个元素和该元素的分数，如果该元素已经存在则会用新的分数替换原有的分数
 返回值为新加入集合中的元素个数，分数不仅可以是整数，还支持双精度浮点数，+inf和-intf分别
@@ -358,13 +358,13 @@ redis> ZADD scoreboard 76 Peter
 (integer) 0
 
 
-获得元素的分数
+2、获得元素的分数
 ZSCORE key member
 
 redis> ZSCORE scoreboard Tom
 "89"
 
-获得排名在某个范围的元素列表
+3、获得排名在某个范围的元素列表
 ZRANGE key start stop [WITHSCORES]
 该命令会按照元素分数大小的顺序返回索引从start到stop之间的元素（包括两端元素）
 索引部分规则和LRANGE命令相同
@@ -386,7 +386,7 @@ redis> ZRANGE scoreboard 0 -1 WITHSCORES
 ZREVRANGE key start stop [WITHSCORES]
 该命令与ZRANGE命令相同，不同在于按照元素分数从大到小给出结果
 
-获取指定分数范围的元素
+4、获取指定分数范围的元素
 ZRANGEBYSCORE key min max [WITHSCORES] [LIMIT offset count]
 redis> ZRANGEBYSCORE scoreboard 80 100
 1) "Tom"
@@ -398,8 +398,25 @@ redis> ZRANGEBYSCORE scoreboard 80 (100
 redis> ZRANGEBYSCORE scoreboard (80 +inf
 1) "Tom"
 2) "David"
+想获得分数高于60分的从第二个人开始的2个人
+redis> ZRANGEBYSCORE scoreboard 60 +inf LIMIT 1 2
+1) "Tom"
+2) "David"
+想获得分数低于或等于100分的前3个人
+redis> ZREVRANGEBYSCORE scoreboard 100 0 LIMIT 0 3
+1) "David"
+2) "Tom"
+3) "Peter"
+
+5、增加某个元素的分数
+ZINCRBY key increment member
+redis> ZSCORE scoreboard Tom
+"89"
+redis> ZINCRBY scoreboard 4 Tom
+"93"
+redis> ZINCRBY scoreboard -4 Tom
+"89"
 
 
 
 ```
-
