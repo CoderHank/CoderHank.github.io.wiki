@@ -331,4 +331,75 @@ redis> SPOP letters
 
 ```
 
+##有序集合类型(sorted set)
+有序集合使得我们不仅可以完成插入、删除和判断元素是否存在等集合类型支持的操作，还能够获得分数最高（或最低）的前N个元素、获得指定分数范围内的元素等相关操作，虽然集合中每个元素都是不同的，但是它们的分数却可以相同
+
+有序集合和列表类型的相同点：
+1、二者都是有序的
+2、二者都可以获得某一范围的元素
+
+有序集合和列表类型的不同点：
+1、列表类型通过链表实现，获取靠近两端的数据极快，而当元素增多后，访问中间数据的速度会较慢，比较适合实现“新鲜事”、“日志”这样很少访问中间元素的应用
+2、有序集合类型是使用散列表和跳跃表(Skip list)实现的，所以即使读取位于中间部分的数据速度也很快（O(log(N)))
+3、列表中不能简单地调整某个元素的位置，但是有序集合可以（通过更改这个元素的分数）
+4、有序集合要比列表类型更耗内存
+
+**命令**
+```
+增加元素
+ZADD key score member [score1 member1 ...]
+该命令向有序集合加入一个元素和该元素的分数，如果该元素已经存在则会用新的分数替换原有的分数
+返回值为新加入集合中的元素个数，分数不仅可以是整数，还支持双精度浮点数，+inf和-intf分别
+表示正无穷和负无穷
+
+redis> ZADD scoreboard 89 Tom 67 Peter 100 David
+(integer) 3
+redis> ZADD scoreboard 76 Peter
+(integer) 0
+
+
+获得元素的分数
+ZSCORE key member
+
+redis> ZSCORE scoreboard Tom
+"89"
+
+获得排名在某个范围的元素列表
+ZRANGE key start stop [WITHSCORES]
+该命令会按照元素分数大小的顺序返回索引从start到stop之间的元素（包括两端元素）
+索引部分规则和LRANGE命令相同
+redis> ZRANGE scoreboard 0 2
+1) "Peter"
+2) "Tom"
+3) "David"
+redis> ZRANGE scoreboard 1 -1
+1) "Tom"
+2) "David"
+redis> ZRANGE scoreboard 0 -1 WITHSCORES
+1) "Peter"
+2) "76"
+3) "Tom"
+4) "89
+5) "David"
+6) "100"
+
+ZREVRANGE key start stop [WITHSCORES]
+该命令与ZRANGE命令相同，不同在于按照元素分数从大到小给出结果
+
+获取指定分数范围的元素
+ZRANGEBYSCORE key min max [WITHSCORES] [LIMIT offset count]
+redis> ZRANGEBYSCORE scoreboard 80 100
+1) "Tom"
+2) "David"
+不包含100分
+redis> ZRANGEBYSCORE scoreboard 80 (100
+1) "Tom"
+分数范围为80到无穷大，不包含80
+redis> ZRANGEBYSCORE scoreboard (80 +inf
+1) "Tom"
+2) "David"
+
+
+
+```
 
