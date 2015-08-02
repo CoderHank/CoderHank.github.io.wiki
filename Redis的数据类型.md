@@ -124,3 +124,68 @@ redis> HEXISTS car model
 (integer) 1
 
 ```
+
+##列表类型(list)
+列表类型可以存储一个有序的字符串列表，常用的操作是向列表两端添加元素，或者获得列表的某一个片段。列表类型内部是使用双向链表实现的，所以向列表两端添加元素的实践复杂度为O（1），获取越接近两端的元素速度就越快，不过使用链表的代价是通过索引访问元素比较慢，借助列表类型，Redis还可以作为队列使用。一个列表类型键最多能容纳2^32 - 1个元素
+
+**命令**
+```
+向列表两端增加元素
+LPUSH key value [value1 value2 ...]
+RPUSH key value [value1 value2 ...]
+
+redis> LPUSH numbers 1
+(integer) 1
+redis> LPUSH numbers 2 3
+(integer) 3
+redis> RPUSH numbers 4 5
+(integer) 5
+
+向列表两端弹出元素
+LPOP key
+RPOP key
+
+redis> LPOP numbers
+"3"
+redis> RPOP numbers
+"5"
+
+获取列表中元素个数
+LLEN key
+
+redis> LLEN numbers
+(integer) 3
+
+获取列表片段
+LRANGE key start stop
+
+redis> LRANGE numbers 0 2
+1) "2"
+2) "1"
+3) "4"
+
+LRANGE支持负索引，-2表示最右边第二个元素，-1表示最右边第一个元素
+redis> LRANGE numbers -2 -1
+1) "1"
+2) "4"
+
+redis> LRANGE numbers 0 -1
+1) "2"
+2) "1"
+3) "4"
+
+删除列表中指定的值
+LREM key count value
+LREM命令会删除列表前count个值为value的元素，返回值是实际删除的元素个数，
+根据count值不同，执行方式如下：
+1）当count>0时，LREM命令会从列表左边开始删除前count个值为value的元素
+2）当count<0时，LREM命令会从列表右边开始删除前|count|个值为value的元素
+3）当count=0时，LREM命令会删除所有值为value的元素
+
+redis> LREM numbers -1 1
+(integer) 1
+redis> LRANGE numbers 0 -1
+1) "2"
+2) "4"
+
+```
