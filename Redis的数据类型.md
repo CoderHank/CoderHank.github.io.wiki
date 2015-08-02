@@ -188,4 +188,56 @@ redis> LRANGE numbers 0 -1
 1) "2"
 2) "4"
 
+获得/设置指定索引的元素值
+LINDEX key index
+LSET key index value
+
+redis> LINDEX numbers 0
+"2"
+redis> LINDEX numbers -1
+"4"
+redis> LSET numbers 1 7
+OK
+reids> LINDEX numbers 1
+"7"
+
+只保留列表指定片段
+LTRIM key start end
+该命令可以删除指定索引范围之外的所有元素
+
+redis> LTRIM numbers 1 1
+OK
+reids> LRANGE numbers 0 -1
+1) "2"
+
+向列表中插入元素
+LINSERT key BEFORE|AFTER pivot value
+该命令会在列表中从左到右查找值为pivot的元素，然后根据第二个参数来决定将value插入该元素的前面还是后面
+
+reids> LRANGE numbers 0 -1
+1) "2"
+redis> LINSERT numbers AFTER 2 3
+(integer) 2
+reids> LRANGE numbers 0 -1
+1) "2"
+2) "3"
+redis> LINSERT numbers BEFORE 2 1
+(integer) 3
+redis> LRANGE numbers 0 -1
+1) "1"
+2) "2"
+3) "3"
+
+将元素从一个列表转到另外一个列表
+RPOPLPUSH source destination
+该命令会先从source列表的右边弹出一个元素，然后将其加入到destination列表的左边并返回这个元素的值，
+整个过程是原子的，当source和destination相同时，RPOPLPUSH命令会不断地将队尾的元素移到队首
+
+redis> RPOPLPUSH numbers numbers
+"3"
+redis> LRANGE numbers 0 -1
+1) "3"
+2) "1"
+3) "2"
+
 ```
