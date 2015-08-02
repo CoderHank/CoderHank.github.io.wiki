@@ -240,4 +240,95 @@ redis> LRANGE numbers 0 -1
 2) "1"
 3) "2"
 
+
 ```
+
+##集合类型(set)
+在集合中每个元素都是不同的，且没有顺序，一个集合类型键可以存储至多2^32 - 1个字符串，集合类型在Redis内部是使用值为空的散列表(hash table)实现的，所以这些操作的实践复杂度都是O（1），多个集合类型键之间可以进行并集、交集和差集的运算
+
+**命令**
+```
+增加/删除元素
+SADD key member [member1 member2 ...]
+SREM key member [member1 member2 ...]
+
+如果键不存在则会自动创建，如果已存在则会忽略
+redis> SADD letters a
+(integer) 1
+redis> SADD letters a b c
+(integer) 2
+redis> SREM letters c d
+(integer) 1
+
+获得集合中的所有元素
+SMEMBERS key
+
+redis> SMEMBERS letters
+1) "b"
+2) "a"
+
+判断元素是否在集合中
+SISMEMBER key member
+
+值存在返回1，不存在或键不存在返回0
+redis> SISMEMBER letters a
+(integer) 1
+redis> SISMEMBER letters d
+(integer) 0
+
+集合间运算
+差集
+SDIFF key [key1 key2 ...]
+交集
+SINTER key [key1 key2 ...]
+并集
+SUNION key [key1 key2 ...]
+
+redis> SADD setA 1 2 3
+(integer) 3
+redis> SADD setB 2 3 4
+(integer) 3
+redis> SDIFF setA setB
+1）"1"
+redis> SDIFF setB setA
+1) "4"
+redis> SINTER setA setB
+1) "2"
+2) "3"
+redis> SUNION setA setB
+1) "1"
+2) "2"
+3) "3"
+4) "4"
+
+获得集合中元素个数
+SCARD key
+
+redis> SMEMBERS letters
+1) "b"
+2) "a"
+redis> SCARD letters
+(integer) 2
+
+进行集合运算并将结果存储
+SDIFFSTORE destination key [key1 key2 ...]
+SINTERSTORE destination key [key1 key2 ...]
+SUNIONSTORE destination key [key1 key2 ...]
+这些命名和SDIFF,SINTER和SUNION功能相同，只是它们会将结果保存到destination键中
+
+随机获得集合中的元素
+SRANDMEMBER key [count]
+不指定count时，随机获取一个元素，当指定count时，如果count为正数，返回count个不重复元素
+如果count为负数，返回|count|可能存在重复的元素
+
+从集合中弹出一个元素
+SPOP key
+该命令会从集合中随机选择一个元素弹出
+
+redis> SPOP letters
+"b"
+
+
+```
+
+
