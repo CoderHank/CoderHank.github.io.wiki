@@ -319,7 +319,7 @@ SUNIONSTORE destination key [key1 key2 ...]
 随机获得集合中的元素
 SRANDMEMBER key [count]
 不指定count时，随机获取一个元素，当指定count时，如果count为正数，返回count个不重复元素
-如果count为负数，返回|count|可能存在重复的元素
+如果count为负数，返回|count|个可能存在重复的元素
 
 从集合中弹出一个元素
 SPOP key
